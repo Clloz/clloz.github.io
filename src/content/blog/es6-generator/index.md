@@ -7,6 +7,7 @@ tags:
   - 学习笔记
 language: '中文'
 heroImage: { 'src': './javascript-logo.jpg', 'color': '#B4C6DA' }
+draft: true
 ---
 
 ## 前言

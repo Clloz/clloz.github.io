@@ -7,6 +7,7 @@ tags:
   - 奇技淫巧
 language: '中文'
 heroImage: { 'src': './emacs-logo.png', 'color': '#B4C6DA' }
+draft: true
 ---
 
 ## 前言
