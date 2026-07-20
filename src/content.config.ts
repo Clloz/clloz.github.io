@@ -8,10 +8,25 @@ function removeDupsAndLowerCase(array: string[]) {
   return Array.from(distinctItems)
 }
 
+function getBlogEntryId(entry: string) {
+  const pathSegments = entry.replaceAll('\\', '/').split('/')
+  const fileName = pathSegments.at(-1) ?? ''
+
+  if (/^index\.mdx?$/.test(fileName)) {
+    return pathSegments.at(-2) ?? fileName
+  }
+
+  return fileName.replace(/\.mdx?$/, '')
+}
+
 // Define blog collection
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => getBlogEntryId(entry)
+  }),
   // Required
   schema: ({ image }) =>
     z.object({

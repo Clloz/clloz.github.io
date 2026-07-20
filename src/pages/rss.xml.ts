@@ -2,7 +2,6 @@ import type { AstroGlobal, ImageMetadata } from 'astro'
 import { getImage } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import rss from '@astrojs/rss'
-import { getBlogCollection, sortMDByDate } from 'astro-pure-clloz/server'
 import type { Root } from 'mdast'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
@@ -11,12 +10,18 @@ import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
 import config from 'virtual:config'
 
+import { getBlogCollection, sortMDByDate } from 'astro-pure-clloz/server'
+
 // Get dynamic import of images as a map collection
 const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
   '/src/content/blog/**/*.{jpeg,jpg,png,gif,avif,webp}' // add more image formats if needed
 )
 
 const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
+  const publishYear = post.data.publishDate.getFullYear()
+  const publishMonth = String(post.data.publishDate.getMonth() + 1).padStart(2, '0')
+  const postDirectory = `${publishYear}/${publishMonth}/${post.id}`
+
   // Replace image links with the correct path
   function remarkReplaceImageLink() {
     /**
@@ -28,7 +33,7 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
         if (node.url.startsWith('/images')) {
           node.url = `${site}${node.url.replace('/', '')}`
         } else {
-          const imagePathPrefix = `/src/content/blog/${post.id}/${node.url.replace('./', '')}`
+          const imagePathPrefix = `/src/content/blog/${postDirectory}/${node.url.replace('./', '')}`
           const promise = imagesGlob[imagePathPrefix]?.().then(async (res) => {
             const imagePath = res?.default
             if (imagePath) {
