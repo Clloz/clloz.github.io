@@ -6,6 +6,9 @@ tags:
   - Vim
   - Neovim
 language: '中文'
+heroImage:
+  src: './hero.webp'
+  alt: '深色机械键盘上亮起四枚绿色按键，上方有一个光标'
 ---
 
 Vim 的核心并不是记忆大量独立快捷键，而是掌握一套可组合的文本编辑语言。

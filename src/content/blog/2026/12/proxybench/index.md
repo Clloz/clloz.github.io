@@ -5,6 +5,9 @@ description: 'Mihomo 代理状态查询与 VPS 网络质量测试'
 tags:
   - Proxy
 language: '中文'
+heroImage:
+  src: './hero.webp'
+  alt: '三台服务器通过两条发光线路连接，上方显示延迟波形'
 ---
 
 自建代理的体验主要取决于网络线路、延迟、丢包、抖动和实际吞吐量，而非 VPS 的 CPU 或内存配置。本文整理 macOS 和 Ubuntu 下常用的 Mihomo 管理及网络质量测试命令，并以普通电信 163 线路和 CN2 GIA 线路为例进行对比。

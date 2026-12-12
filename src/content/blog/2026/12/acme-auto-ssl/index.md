@@ -10,6 +10,9 @@ tags:
   - CDN
   - Aliyun
 language: '中文'
+heroImage:
+  src: './hero.webp'
+  alt: '玻璃锁与环形箭头，连向三个云端节点'
 ---
 
 ## 前言
